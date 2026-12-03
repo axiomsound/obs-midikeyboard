@@ -14,9 +14,10 @@
   #define MyAppOutputDir "."
 #endif
 
-#define MyAppName "MIDI Piano Keyboard"
-#define MyAppPublisher "hack1exe"
-#define MyAppURL "https://github.com/hack1exe/obs-midikeyboard"
+#define MyAppName "OBS MIDI Keyboard"
+#define MyAppPublisher "axiomsound"
+#define MyAppURL "https://github.com/axiomsound/obs-midikeyboard"
+#define MyAppIcon "plugin-logo.ico"
 
 [Setup]
 AppId={{F9A8B3C2-D5E6-4F7A-8B1C-2D3E4F5A6B7C}
@@ -31,7 +32,9 @@ OutputDir={#MyAppOutputDir}
 OutputBaseFilename=obs-midikeyboard-{#MyAppVersion}-windows-x64
 Compression=lzma
 SolidCompression=yes
-UninstallDisplayIcon={app}\obs-plugins\64bit\{#PluginName}.dll
+SetupIconFile={#MyAppIcon}
+WizardStyle=modern
+UninstallDisplayIcon={app}\obs-plugins\64bit\{#PluginName}.ico
 PrivilegesRequired=admin
 ArchitecturesInstallIn64BitMode=x64compatible
 
@@ -50,6 +53,7 @@ Name: "symbols"; Description: "Debug symbols (PDB)"; Types: custom
 
 [Files]
 Source: "{#MyAppSourceDir}\{#PluginName}\bin\64bit\{#PluginName}.dll"; DestDir: "{app}\obs-plugins\64bit"; Flags: ignoreversion; Components: plugin
+Source: "{#MyAppSourceDir}\..\..\build-aux\{#MyAppIcon}"; DestDir: "{app}\obs-plugins\64bit"; DestName: "{#PluginName}.ico"; Flags: ignoreversion; Components: plugin
 Source: "{#MyAppSourceDir}\{#PluginName}\data\locale\en-US.ini"; DestDir: "{app}\data\obs-plugins\{#PluginName}\locale"; Flags: ignoreversion; Components: plugin
 Source: "{#MyAppSourceDir}\{#PluginName}\data\locale\ru-RU.ini"; DestDir: "{app}\data\obs-plugins\{#PluginName}\locale"; Flags: ignoreversion; Components: plugin
 Source: "{#MyAppSourceDir}\{#PluginName}\bin\64bit\{#PluginName}.pdb"; DestDir: "{app}\obs-plugins\64bit"; Flags: ignoreversion; Components: symbols
