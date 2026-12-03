@@ -38,6 +38,15 @@ if (( ! (${skips[(Ie)all]} + ${skips[(Ie)deps]}) )) {
   sudo add-apt-repository --yes ppa:obsproject/obs-studio
   sudo apt update
 
+  # WARNING: Temporary solution, ppa.launchpadcontent.net is dead rn (503), switch to ppa.launchpad.net
+  sudo find /etc/apt/sources.list.d \
+    -type f \
+    \( -name "*.list" -o -name "*.sources" \) \
+    -exec sed -i \
+    's|https://ppa.launchpadcontent.net/obsproject/obs-studio/|http://ppa.launchpad.net/obsproject/obs-studio/|g' {} +
+  
+  sudo apt-get update
+
   sudo apt-get install ${apt_args} \
     build-essential \
     libgles2-mesa-dev \
