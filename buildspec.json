@@ -33,13 +33,13 @@
     },
     "platformConfig": {
         "macos": {
-            "bundleId": "com.hack1exe.obs-midikeyboard"
+            "bundleId": "com.axiomsound.obs-midikeyboard"
         }
     },
     "name": "obs-midikeyboard",
-    "displayName": "MIDI Piano Keyboard",
+    "displayName": "OBS MIDI Keyboard",
     "version": "1.0.0",
-    "author": "hack1exe",
+    "author": "axiomsound",
     "website": "https://github.com/axiomsound/obs-midikeyboard",
     "email": "contact@axiomsound.dev"
 }
